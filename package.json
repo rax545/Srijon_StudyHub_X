@@ -1,0 +1,20 @@
+{
+  "name": "srijon_studyhub_x_pro_goat_firebase_merged",
+  "version": "1.0.0",
+  "description": "- Professional StudyHub UI - Created by Srijon branding everywhere - Login/profile system using localStorage - Dashboard + progress save - Language selector - OG theme selector - Visual beginner lessons - Real compiler using Piston API - HTML live preview - Quiz/exam + leaderboard - Certificate generator with Srijon branding - AI study assistant mock - Live code sharing - Smooth animation and dragon cursor",
+  "main": "server.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node server.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+"dependencies": {
+    "@google/generative-ai": "^0.24.1",
+    "cors": "^2.8.6",
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1"
+  }
+}

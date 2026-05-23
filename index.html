@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dragon">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Srijon StudyHub X — Professional Programming Learning Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <canvas id="space"></canvas>
+  <div class="noise"></div>
+  <div id="dragon"></div>
+
+  <header class="nav">
+    <a href="#home" class="logo"><span>Srijon</span>StudyHub X</a>
+    <nav class="navlinks">
+      <a href="#learn">Learn</a>
+      <a href="#compiler">Compiler</a>
+      <a href="#quiz">Exam</a>
+      <a href="#certificate">Certificate</a>
+      <a href="#assistant">AI Tutor</a>
+    </nav>
+    <div class="navActions">
+      <span class="creatorBadge">Created by <b>Srijon</b></span>
+      <button id="loginOpen" class="pill">Login</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="home" class="hero section">
+      <div class="heroText reveal">
+        <p class="eyebrow">Professional CSE Beginner Learning Platform</p>
+        <h1>Learn programming with <span>practice, AI help, exams & certificates.</span></h1>
+        <p class="lead">
+          Srijon StudyHub X helps beginner Computer Science students learn Python, JavaScript, PHP,
+          C++, Java, C#, SQL and web development through visual lessons, real code practice,
+          quizzes, progress tracking, and achievement certificates.
+        </p>
+        <div class="actions">
+          <a class="btn primary" href="#learn">Start Learning</a>
+          <a class="btn" href="#compiler">Open Code Lab</a>
+          <button class="btn" id="heroLogin">Create Profile</button>
+        </div>
+        <div class="stats">
+          <div><b id="statLessons">48</b><span>Lessons</span></div>
+          <div><b id="statUsers">1</b><span>Learners</span></div>
+          <div><b id="statScore">0</b><span>Your Score</span></div>
+        </div>
+      </div>
+
+      <div class="brandPanel reveal">
+        <div class="founderCard">
+          <div class="avatar">S</div>
+          <div>
+            <p>Platform Founder</p>
+            <h2>Srijon Debnath</h2>
+            <span>Beginner CSE Learning · Coding Practice · AI Tutor</span>
+          </div>
+        </div>
+        <div class="orbit">
+          <i>Python</i><i>PHP</i><i>C++</i><i>Java</i><i>C#</i><i>SQL</i><i>JS</i>
+          <strong>StudyHub X</strong>
+        </div>
+      </div>
+    </section>
+
+    <section class="control reveal">
+      <label>Language<select id="languageSelect"></select></label>
+      <label>OG Theme<select id="themeSelect">
+        <option value="dragon">Dragon Fire</option>
+        <option value="matrix">Matrix Hacker</option>
+        <option value="royal">Royal Purple</option>
+        <option value="ocean">Cyber Ocean</option>
+        <option value="gold">Gold Premium</option>
+        <option value="light">Clean Light</option>
+      </select></label>
+      <label>Learning Mode<select id="modeSelect">
+        <option value="visual">Visual Animation</option>
+        <option value="practice">Practice First</option>
+        <option value="project">Project Based</option>
+      </select></label>
+      <button id="saveProgress" class="btn primary">Save Progress</button>
+    </section>
+
+    <section id="dashboard" class="section grid2">
+      <article class="card reveal">
+        <div class="cardTop"><span class="badge">Profile</span><span id="levelBadge">Level 1</span></div>
+        <h2>Your Dashboard</h2>
+        <p id="dashName">Guest learner · Python learner</p>
+        <div class="progress"><span id="progressBar"></span></div>
+        <p id="progressText">0% completed</p>
+        <p class="muted">Your progress is saved in this browser. Login to personalize your dashboard.</p>
+      </article>
+      <article class="card reveal">
+        <div class="cardTop"><span class="badge">Mission</span><span>Today</span></div>
+        <h2>Today’s Mission</h2>
+        <ul id="missionList">
+          <li>Pick a programming language</li>
+          <li>Understand one beginner concept</li>
+          <li>Run one real code example</li>
+          <li>Pass the quick exam</li>
+        </ul>
+      </article>
+    </section>
+
+    <section id="learn" class="section learnLayout">
+      <aside class="sidebar reveal">
+        <h3>Lesson Path</h3>
+        <button class="lesson active" data-lesson="overview">01 Overview</button>
+        <button class="lesson" data-lesson="variables">02 Variables</button>
+        <button class="lesson" data-lesson="conditions">03 Conditions</button>
+        <button class="lesson" data-lesson="loops">04 Loops</button>
+        <button class="lesson" data-lesson="functions">05 Functions</button>
+        <button class="lesson" data-lesson="project">06 Mini Project</button>
+      </aside>
+
+      <div class="stage reveal">
+        <span id="lessonBadge" class="badge">Python</span>
+        <h2 id="lessonTitle">Visual Lesson</h2>
+        <p id="lessonDesc"></p>
+        <div class="visualLab">
+          <div id="animationBox" class="animationBox"></div>
+          <p id="visualExplain"></p>
+        </div>
+        <div id="learningCards" class="cards"></div>
+      </div>
+    </section>
+
+    <section id="compiler" class="section compiler reveal">
+      <div class="sectionHead">
+        <div>
+          <span class="badge">Real Compiler</span>
+          <h2>Code Practice Console</h2>
+          <p>Run Python, JavaScript, PHP, C++, Java and C# through Piston API. HTML shows live preview. SQL is concept mode.</p>
+        </div>
+        <span class="srijonWatermark">Powered by Srijon StudyHub X</span>
+      </div>
+      <div class="compilerGrid">
+        <div class="panel">
+          <div class="panelTop">
+            <span id="fileName">main.py</span>
+            <div>
+              <button id="copyCode">Copy</button>
+              <button id="resetCode">Reset</button>
+              <button id="shareCode">Share</button>
+            </div>
+          </div>
+          <textarea id="codeEditor" spellcheck="false"></textarea>
+        </div>
+
+        <div class="panel">
+          <div class="panelTop">
+            <span>Console Output</span>
+            <div>
+              <button id="runCode" class="run">Run ▶</button>
+              <button id="clearOutput">Clear</button>
+            </div>
+          </div>
+          <pre id="consoleOutput">Choose a language and click Run.</pre>
+        </div>
+      </div>
+    </section>
+
+    <section id="quiz" class="section grid2">
+      <article class="card reveal">
+        <div class="cardTop"><span class="badge">Exam</span><span>Pass mark 70%</span></div>
+        <h2>Quick Programming Exam</h2>
+        <p id="quizQuestion"></p>
+        <div id="quizOptions" class="quizOptions"></div>
+        <p id="quizResult"></p>
+      </article>
+      <article class="card reveal">
+        <div class="cardTop"><span class="badge">Rank</span><span>Local leaderboard</span></div>
+        <h2>Leaderboard</h2>
+        <ol id="leaderboard"></ol>
+      </article>
+    </section>
+
+    <section id="certificate" class="section certificate reveal">
+      <div class="certControls">
+        <span class="badge">Certificate</span>
+        <h2>Certificate Generator</h2>
+        <p>Pass quizzes and generate a professional certificate with Srijon StudyHub X branding.</p>
+        <input id="certName" placeholder="Your name" />
+        <div class="actions">
+          <button id="makeCertificate" class="btn primary">Generate Certificate</button>
+          <button id="downloadCertificate" class="btn">Download PNG</button>
+        </div>
+      </div>
+      <canvas id="certCanvas" width="1100" height="720"></canvas>
+    </section>
+
+    <section id="assistant" class="section grid2">
+      <article class="card reveal">
+        <div class="cardTop"><span class="badge">AI Tutor</span><span>Gemini AI Powered</span></div>
+        <h2>Study Assistant</h2>
+        <p>Ask real programming questions and get live Gemini AI explanations, bug fixes, beginner guidance, and coding help.</p>
+        <div class="chat">
+          <div id="chatLog"></div>
+          <div class="chatInput">
+            <input id="chatText" placeholder="Ask: What is a loop?"/>
+            <button id="askBot">Ask</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card reveal">
+        <div class="cardTop"><span class="badge">Share</span><span>Code link</span></div>
+        <h2>Live Code Sharing</h2>
+        <p>Create a shareable encoded link of your current code.</p>
+        <input id="shareLink" readonly placeholder="Click Share in Code Lab"/>
+        <button id="copyShareLink" class="btn">Copy Share Link</button>
+      </article>
+    </section>
+
+    <section id="firebase" class="section grid2 firebaseSection">
+      <article class="card reveal">
+        <div class="cardTop"><span class="badge">Real Login</span><span>Firebase Ready</span></div>
+        <h2>Account System</h2>
+        <p class="muted">Login with Google, save your progress, and unlock certificate verification.</p>
+        <div class="firebaseActions">
+          <button id="firebaseLogin" class="btn primary">Login with Google</button>
+          <button id="firebaseLogout" class="btn">Logout</button>
+        </div>
+        <p id="firebaseUser">Not connected yet</p>
+        <button id="firebaseSaveProgress" class="btn primary">Save Real Progress</button>
+      </article>
+
+      <article class="card reveal">
+        <div class="cardTop"><span class="badge">Certificate Verify</span><span>Real ID</span></div>
+        <h2>Verified Certificate</h2>
+        <p class="muted">After login and 70% progress, generate a certificate ID and verify it later.</p>
+        <button id="firebaseCert" class="btn primary">Create Verified Certificate ID</button>
+        <input id="verifyInput" placeholder="Paste certificate ID here">
+        <button id="verifyCertificate" class="btn">Verify Certificate</button>
+        <div id="verifyResult" class="verifyResult"></div>
+      </article>
+    </section>
+
+  </main>
+
+  <div id="loginModal" class="modal">
+    <div class="modalBox">
+      <button id="loginClose" class="x">×</button>
+      <div class="avatar big">S</div>
+      <h2>Login to StudyHub X</h2>
+      <p>Create your learner profile. This demo saves in your browser.</p>
+      <input id="loginName" placeholder="Your name">
+      <input id="loginEmail" placeholder="Email">
+      <button id="loginSave" class="btn primary">Continue</button>
+    </div>
+  </div>
+
+  <footer>
+    <strong>Srijon StudyHub X</strong>
+    <span>© 2026 · Created by Srijon Debnath · Built for beginner CSE learners</span>
+  </footer>
+
+  <script type="module" src="assets/firebase-system.js"></script>
+  <script type="module" src="assets/app.js"></script>
+</body>
+</html>
